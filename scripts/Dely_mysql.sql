@@ -1,84 +1,83 @@
--- =====================================================================
--- American Express Intergaláctico - Base de Datos (MySQL 8)
--- Sistema de gestión de encomiendas
--- Patrón de tabla única
--- =====================================================================
-
-DROP DATABASE IF EXISTS american_express;
-CREATE DATABASE american_express
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_spanish_ci;
+CREATE DATABASE IF NOT EXISTS american_express
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_spanish_ci;
 
 USE american_express;
 
--- ======================================================
--- Catálogo de tipos de encomienda
--- ======================================================
+-- TIPOS DE ENCOMIENDA
 
 CREATE TABLE tipo_encomienda (
-                                 id_tipo INT NOT NULL,
-                                 descripcion VARCHAR(30) NOT NULL,
-
-                                 CONSTRAINT pk_tipo_encomienda
-                                     PRIMARY KEY (id_tipo),
-
-                                 CONSTRAINT uq_tipo_encomienda
-                                     UNIQUE (descripcion)
+                                 id_tipo INT PRIMARY KEY,
+                                 descripcion VARCHAR(30) NOT NULL UNIQUE
 );
 
--- ======================================================
--- Tabla principal de encomiendas
--- ======================================================
+-- NAVES
+
+CREATE TABLE Nave (
+                      tipoNave INT PRIMARY KEY,
+                      nombreNave VARCHAR(60) NOT NULL,
+                      nombreCapitan VARCHAR(60) NOT NULL,
+                      tonelaje INT NOT NULL,
+                      tieneEscudo BOOLEAN NOT NULL,
+                      tieneArmas BOOLEAN NOT NULL,
+
+                      CHECK (tipoNave IN (1, 2)),
+                      CHECK (
+                          (tipoNave = 1 AND tonelaje = 50)
+                              OR
+                          (tipoNave = 2 AND tonelaje = 25)
+                          )
+);
+
+-- ENCOMIENDAS
 
 CREATE TABLE encomienda (
-                            id INT NOT NULL AUTO_INCREMENT,
+                            id INT AUTO_INCREMENT PRIMARY KEY,
                             id_tipo INT NOT NULL,
-
-                            codigo VARCHAR(30) NOT NULL,
+                            codigo VARCHAR(30) NOT NULL UNIQUE,
                             destino VARCHAR(100) NOT NULL,
-
+                            tipoNave INT NOT NULL,
                             estado VARCHAR(20) NOT NULL,
-                            peligrosidad_destino VARCHAR(20) NOT NULL,
+                            peligrosidadDestino VARCHAR(20) NOT NULL,
+                            aniosLuzFueraGalaxia INT NOT NULL,
+                            activarEscudo BOOLEAN NOT NULL DEFAULT FALSE,
+                            activarArmas BOOLEAN NOT NULL DEFAULT FALSE,
+                            nombreNaveEnvio VARCHAR(60) NOT NULL,
+                            nombreCapitanEnvio VARCHAR(60) NOT NULL,
+    -- Atributos de Paquete
+                            peso INT,
+                            fragilidad BOOLEAN,
 
-                            anios_luz_fuera_galaxia INT NOT NULL,
+    -- Atributos de Criatura
+                            cantidadCriatura INT,
+                            tipoCriatura VARCHAR(50),
+                            hostilidadCriatura BOOLEAN,
 
-                            tipo_nave INT NOT NULL,
-                            nombre_nave VARCHAR(60) NOT NULL,
-                            nombre_capitan VARCHAR(60) NOT NULL,
-                            tonelaje INT NOT NULL,
+                            FOREIGN KEY (id_tipo)
+                                REFERENCES tipo_encomienda(id_tipo),
 
-                            tiene_escudo BOOLEAN NOT NULL,
-                            tiene_armas BOOLEAN NOT NULL,
+                            FOREIGN KEY (tipoNave)
+                                REFERENCES Nave(tipoNave),
 
-    -- SOLO PAQUETE
-                            peso INT NULL,
-                            fragilidad BOOLEAN NULL,
-
-    -- SOLO CRIATURA
-                            cantidad_criatura INT NULL,
-                            tipo_criatura VARCHAR(50) NULL,
-                            hostilidad_criatura BOOLEAN NULL,
-
-                            CONSTRAINT pk_encomienda
-                                PRIMARY KEY (id),
-
-                            CONSTRAINT fk_encomienda_tipo
-                                FOREIGN KEY (id_tipo)
-                                    REFERENCES tipo_encomienda(id_tipo),
-
-                            CONSTRAINT ck_anios_luz
-                                CHECK (anios_luz_fuera_galaxia >= 0),
-
-                            CONSTRAINT ck_tipo_nave
-                                CHECK (tipo_nave IN (1,2))
+                            CHECK (aniosLuzFueraGalaxia >= 0),
+                            CHECK (peso BETWEEN 1 AND 5),
+                            CHECK (cantidadCriatura BETWEEN 1 AND 5),
+                            CHECK (estado IN ('Recibido', 'En orbita', 'Entregado')),
+                            CHECK (peligrosidadDestino IN ('Hostil', 'Neutral', 'Pacifico'))
 );
 
--- ======================================================
--- Datos iniciales
--- ======================================================
+-- TIPOS PREESTABLECIDOS
 
 INSERT INTO tipo_encomienda
 VALUES (1, 'Paquete');
 
 INSERT INTO tipo_encomienda
 VALUES (2, 'Criatura');
+
+-- NAVES PREESTABLECIDAS
+
+INSERT INTO Nave
+VALUES (1, 'Planet Express', 'Leela', 50, TRUE, TRUE);
+
+INSERT INTO Nave
+VALUES (2, 'Discovery', 'Fry', 25, TRUE, FALSE);

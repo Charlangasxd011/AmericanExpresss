@@ -8,8 +8,8 @@ public class Paquete extends Encomienda implements IProteccionEspecial
     public Paquete(int id, String codigo, String destino, Nave nave, String estado, String peligrosidadDestino, int aniosLuzFueraGalaxia, int peso, boolean fragilidad)
     {
         super(id, codigo, destino, nave, estado, peligrosidadDestino, aniosLuzFueraGalaxia);
-        this.peso = peso;
-        this.fragilidad = fragilidad;
+        setPeso(peso);
+        setFragilidad(fragilidad);
     }
 
     public Paquete()
@@ -52,9 +52,9 @@ public class Paquete extends Encomienda implements IProteccionEspecial
         if(getPeligrosidadDestino().compareToIgnoreCase("Pacifico") == 0)
             costo += 15000;
         //costo por uso de escudo y armas de nave
-        if(getNave().isTieneEscudo() && getPeligrosidadDestino().compareToIgnoreCase("Pacifico") != 0)
+        if(isActivarEscudo() && getPeligrosidadDestino().compareToIgnoreCase("Pacifico") != 0)
             costo += 5000;
-        if(getNave().isTieneArmas() && getPeligrosidadDestino().compareToIgnoreCase("Pacifico") != 0)
+        if(isActivarArmas() && getPeligrosidadDestino().compareToIgnoreCase("Pacifico") != 0)
             costo += 10000;
         //costo por distancia
         if(getAniosLuzFueraGalaxia() >= 1)

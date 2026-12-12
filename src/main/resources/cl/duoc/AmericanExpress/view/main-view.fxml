@@ -185,27 +185,44 @@
 
                     <TableColumn fx:id="colId"
                                  text="ID"
-                                 prefWidth="50"/>
+                                 prefWidth="40"/>
 
                     <TableColumn fx:id="colTipo"
                                  text="Tipo"
-                                 prefWidth="100"/>
+                                 prefWidth="80"/>
 
                     <TableColumn fx:id="colCodigo"
                                  text="Código"
-                                 prefWidth="120"/>
+                                 prefWidth="85"/>
 
                     <TableColumn fx:id="colDestino"
                                  text="Destino"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colNave"
+                                 text="Nave"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="colCapitan"
+                                 text="Capitán"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colDetalles"
+                                 text="Detalles"
                                  prefWidth="180"/>
+
+                    <TableColumn fx:id="colProteccion"
+                                 text="Protección especial"
+                                 prefWidth="120"/>
 
                     <TableColumn fx:id="colEstado"
                                  text="Estado"
-                                 prefWidth="120"/>
+                                 prefWidth="90"/>
 
                     <TableColumn fx:id="colCosto"
                                  text="Costo"
-                                 prefWidth="130"/>
+                                 prefWidth="90"/>
+
 
                 </columns>
 

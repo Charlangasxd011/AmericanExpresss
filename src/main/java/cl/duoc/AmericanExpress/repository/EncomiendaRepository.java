@@ -2,6 +2,7 @@ package cl.duoc.AmericanExpress.repository;
 import cl.duoc.AmericanExpress.dao.EncomiendaDAO;
 import cl.duoc.AmericanExpress.dao.PersistenciaException;
 import cl.duoc.AmericanExpress.model.Encomienda;
+import cl.duoc.AmericanExpress.model.Nave;
 import java.util.List;
 public class EncomiendaRepository
 {
@@ -28,5 +29,9 @@ public class EncomiendaRepository
     public void eliminar(int id) throws PersistenciaException
     {
         dao.eliminar(id);
+    }
+    public List<Nave> obtenerNaves() throws PersistenciaException
+    {
+        return dao.obtenerNaves();
     }
 }

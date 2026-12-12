@@ -10,7 +10,10 @@ public abstract class Encomienda
     private String estado;
     private String peligrosidadDestino;
     private int aniosLuzFueraGalaxia;
-
+    private boolean activarEscudo;
+    private boolean activarArmas;
+    private String nombreNaveEnvio;
+    private String nombreCapitanEnvio;
     //Constructor con los atributos de la clase madre
     public Encomienda(int id, String codigo, String destino, Nave nave, String estado, String peligrosidadDestino, int aniosLuzFueraGalaxia)
     {
@@ -28,7 +31,52 @@ public abstract class Encomienda
     {
 
     }
+    public boolean isActivarEscudo()
+    {
+        return activarEscudo;
+    }
 
+    public void setActivarEscudo(boolean activarEscudo)
+    {
+        this.activarEscudo = activarEscudo;
+    }
+
+    public boolean isActivarArmas()
+    {
+        return activarArmas;
+    }
+
+    public void setActivarArmas(boolean activarArmas)
+    {
+        this.activarArmas = activarArmas;
+    }
+    public String getNombreNaveEnvio()
+    {
+        return nombreNaveEnvio;
+    }
+
+    public void setNombreNaveEnvio(String nombreNaveEnvio)
+    {
+        if(nombreNaveEnvio == null || nombreNaveEnvio.isBlank())
+        {
+            throw new IllegalArgumentException("El nombre de la nave no puede estar vacío.");
+        }
+        this.nombreNaveEnvio = nombreNaveEnvio;
+    }
+
+    public String getNombreCapitanEnvio()
+    {
+        return nombreCapitanEnvio;
+    }
+
+    public void setNombreCapitanEnvio(String nombreCapitanEnvio)
+    {
+        if(nombreCapitanEnvio == null || nombreCapitanEnvio.isBlank())
+        {
+            throw new IllegalArgumentException("El nombre del capitán no puede estar vacío.");
+        }
+        this.nombreCapitanEnvio = nombreCapitanEnvio;
+    }
     public int getId() {return id;}
     public void setId(int id)
     {
@@ -73,7 +121,7 @@ public abstract class Encomienda
     public void setEstado(String estado)
     {
         if (estado == null || estado.isBlank() || estado.compareToIgnoreCase("Recibido") != 0 &&
-                estado.compareToIgnoreCase("En órbita") != 0 && estado.compareToIgnoreCase("Entregado") != 0)
+                estado.compareToIgnoreCase("En orbita") != 0 && estado.compareToIgnoreCase("Entregado") != 0)
         {
             throw new IllegalArgumentException("El estado de la encomienda no puede estar vacío y debe ser una de las opciones disponibles (Recibido, En orbita, Entregado).");
         }
